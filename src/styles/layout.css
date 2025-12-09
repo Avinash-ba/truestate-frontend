@@ -1,0 +1,651 @@
+/* ==========================================================================
+   GLOBAL THEME TOKENS
+   ========================================================================== */
+
+:root {
+  --bg-body: #020617;
+  --bg-surface: #0b1120;
+  --bg-card: #020617;
+  --bg-soft: #020617;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-strong: #0ea5e9;
+  --border-subtle: rgba(148, 163, 184, 0.25);
+  --text-main: #e5e7eb;
+  --text-muted: #9ca3af;
+  --danger: #f97373;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top left, #1e293b, #020617 55%);
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   APP SHELL
+   ========================================================================== */
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  padding: 1.25rem 3rem 1.1rem;
+  background: radial-gradient(circle at top left, #0f172a, #020617 55%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* header icon */
+.app-header h1::before {
+  content: "📈";
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.header-main .header-subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  max-width: 620px;
+}
+
+.app-main {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.5rem 3rem 2.5rem;
+}
+
+/* ==========================================================================
+   CARDS & PANELS
+   ========================================================================== */
+
+.filter-panel,
+.content {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), #020617);
+  border-radius: 1rem;
+  padding: 1rem 1.1rem;
+  box-shadow:
+    0 22px 60px rgba(15, 23, 42, 0.9),
+    0 0 0 1px rgba(148, 163, 184, 0.25);
+  border: 1px solid rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(18px);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  position: relative;
+}
+
+/* ==========================================================================
+   FILTER PANEL
+   ========================================================================== */
+
+.filter-panel h3 {
+  margin-top: 0;
+  margin-bottom: 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* filter title icon */
+.filter-panel h3::before {
+  content: "🎛";
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+.filter-group {
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed rgba(51, 65, 85, 0.6);
+}
+
+.filter-group:last-of-type {
+  border-bottom: none;
+}
+
+.filter-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.15rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.15rem;
+  border-radius: 999px;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.filter-item:hover {
+  background: rgba(15, 23, 42, 0.9);
+  transform: translateX(1px);
+}
+
+.filter-item input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+.age-range,
+.date-range {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.age-range input,
+.date-range input {
+  width: 100%;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.78rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border-subtle);
+  background: #020617;
+  color: var(--text-main);
+}
+
+.age-range input::placeholder {
+  color: var(--text-muted);
+}
+
+/* quick date preset buttons (if used in FilterPanel) */
+.quick-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+
+.quick-dates button {
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(15, 23, 42, 0.95);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  padding: 0.18rem 0.6rem;
+  cursor: pointer;
+}
+
+.quick-dates button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Clear filters button */
+.filters-footer {
+  margin-top: 0.4rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.filters-footer button {
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.8rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.filters-footer button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   KPI CARDS (TOP OF CONTENT)
+   ========================================================================== */
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.kpi-card {
+  background: radial-gradient(circle at top left, #020617, #020617 65%);
+  border-radius: 0.9rem;
+  padding: 0.6rem 0.75rem 0.6rem 2.3rem;
+  border: 1px solid rgba(51, 65, 85, 0.9);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.65);
+  position: relative;
+}
+
+/* base icon for KPI cards */
+.kpi-card::before {
+  content: "📊";
+  position: absolute;
+  left: 0.7rem;
+  top: 0.7rem;
+  font-size: 1rem;
+}
+
+/* 2nd card icon (revenue) */
+.kpi-card:nth-child(2)::before {
+  content: "💰";
+}
+
+/* 3rd card icon (ticket size) */
+.kpi-card:nth-child(3)::before {
+  content: "🎟";
+}
+
+.kpi-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.kpi-value {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.kpi-hint {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   CONTENT TOP BAR  (Search + Sort + Optional Export)
+   ========================================================================== */
+
+.content-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+}
+
+.search-bar {
+  flex: 1;
+  position: relative;
+}
+
+/* search icon */
+.search-bar::before {
+  content: "🔍";
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 0.6rem 0.9rem 0.6rem 2.3rem; /* extra left for icon */
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  font-size: 0.9rem;
+  background: radial-gradient(circle at top left, #020617, #020617 60%);
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.search-bar input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-bar input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);
+}
+
+/* sort dropdown */
+
+.sort-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.sort-dropdown label {
+  font-weight: 500;
+}
+
+.sort-dropdown select {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  font-size: 0.85rem;
+  background: #020617;
+  color: var(--text-main);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.sort-dropdown select:hover {
+  border-color: var(--accent-soft);
+}
+
+/* optional ghost button (e.g., Export CSV) */
+
+.ghost-button {
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  background: transparent;
+  color: var(--text-main);
+  font-size: 0.78rem;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.ghost-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   ACTIVE FILTER CHIPS (Optional row under top bar)
+   ========================================================================== */
+
+.chips-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.35rem 0 0.3rem;
+  min-height: 1.8rem;
+}
+
+.chips-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chip {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--text-main);
+}
+
+.chips-empty {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   TABLE
+   ========================================================================== */
+
+.transactions-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin-top: 0.25rem;
+  min-width: 900px; /* helps horizontal scroll on small screens */
+}
+
+.transactions-table thead {
+  background: radial-gradient(circle at top left, #020617, #020617 65%);
+}
+
+.transactions-table th,
+.transactions-table td {
+  padding: 0.55rem 0.55rem;
+  border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+}
+
+.transactions-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-muted);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  backdrop-filter: blur(10px);
+}
+
+.transactions-table tbody tr {
+  transition: background 0.18s ease, transform 0.12s ease;
+}
+
+.transactions-table tbody tr:hover {
+  background: rgba(15, 23, 42, 0.9);
+  transform: translateY(-1px);
+}
+
+/* numeric columns */
+
+.transactions-table td:nth-child(7),
+.transactions-table td:nth-child(8),
+.transactions-table td:nth-child(9) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-placeholder {
+  padding: 2.3rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* loading shimmer bar */
+
+.table-placeholder--loading::after {
+  content: "";
+  display: block;
+  width: 130px;
+  height: 3px;
+  border-radius: 999px;
+  margin: 0.9rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ==========================================================================
+   BADGES (Payment, Status)
+   ========================================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.badge--pill {
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: rgba(15, 23, 42, 0.9);
+  color: var(--text-main);
+}
+
+.pill--primary {
+  border-color: rgba(56, 189, 248, 0.9);
+  background: rgba(8, 47, 73, 0.95);
+  color: #e0f2fe;
+}
+
+.pill--neutral {
+  border-color: rgba(148, 163, 184, 0.9);
+  background: rgba(15, 23, 42, 0.95);
+  color: var(--text-main);
+}
+
+.pill--soft {
+  border-color: rgba(52, 211, 153, 0.8);
+  background: rgba(6, 78, 59, 0.9);
+  color: #bbf7d0;
+}
+
+.badge--status {
+  border-radius: 999px;
+  padding: 0.18rem 0.6rem;
+  font-size: 0.72rem;
+}
+
+.status--success {
+  background: rgba(22, 163, 74, 0.18);
+  color: #bbf7d0;
+  border: 1px solid rgba(34, 197, 94, 0.6);
+}
+
+.status--danger {
+  background: rgba(248, 113, 113, 0.22);
+  color: #fee2e2;
+  border: 1px solid rgba(248, 113, 113, 0.85);
+}
+
+.status--warning {
+  background: rgba(234, 179, 8, 0.16);
+  color: #fef3c7;
+  border: 1px solid rgba(250, 204, 21, 0.8);
+}
+
+/* ==========================================================================
+   PAGINATION
+   ========================================================================== */
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.pagination span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.pagination button {
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: radial-gradient(circle at top left, var(--accent-strong), #0369a1);
+  color: white;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+/* previous / next arrows */
+.pagination button:first-child::before {
+  content: "← ";
+}
+
+.pagination button:last-child::after {
+  content: " →";
+}
+
+.pagination button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.35);
+}
+
+.pagination button:disabled {
+  background: #020617;
+  border-color: rgba(55, 65, 81, 0.9);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .app-main {
+    grid-template-columns: 1fr;
+    padding: 1rem 1.2rem 2rem;
+  }
+
+  .content-top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .kpi-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* horizontal scroll for table on small screens */
+  .content {
+    overflow-x: auto;
+  }
+}
